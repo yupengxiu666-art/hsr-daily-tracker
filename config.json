@@ -1,0 +1,8 @@
+{
+  "_comment": "把 state_file 放到一个手机电脑都能同步的云端文件夹里，比如 OneDrive/iCloud/Google Drive",
+  "state_file": "~/OneDrive/Apps/hsr_tracker/state.json",
+  "reminder_message": "今天还没打开崩坏：星穹铁道，快去清体力领奖励吧！",
+  "push_provider": null,
+  "push_url": null,
+  "push_token": null
+}

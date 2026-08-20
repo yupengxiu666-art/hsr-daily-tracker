@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+build/
+dist/
+*.spec
+
+# PyInstaller
+*.manifest
+*.exe
+
+# Android
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+/build
+*/build/
+captures/
+.externalNativeBuild
+.cxx/
+*.apk
+*.aab
+
+# 状态文件（含个人数据，不要上传）
+state.json
+*.log
