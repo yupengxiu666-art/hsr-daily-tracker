@@ -24,32 +24,18 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      # 3. 检查并生成 Gradle Wrapper（如果没有）
-      - name: 生成 Gradle Wrapper
-        working-directory: ./android
-        run: |
-          if [ ! -f "./gradlew" ]; then
-            gradle wrapper --gradle-version 8.7
-          fi
-          chmod +x ./gradlew
-
-      # 4. 缓存 Gradle
-      - name: 缓存 Gradle
-        uses: actions/cache@v4
+      # 3. 设置 Gradle（自动下载 Gradle 8.7 并启用缓存）
+      - name: 设置 Gradle
+        uses: gradle/actions/setup-gradle@v3
         with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-gradle-
+          gradle-version: '8.9'
 
-      # 5. 编译 Debug APK
+      # 4. 编译 Debug APK
       - name: 编译 Debug APK
         working-directory: ./android
-        run: ./gradlew assembleDebug
+        run: gradle assembleDebug --no-daemon
 
-      # 6. 上传产物，方便下载
+      # 5. 上传产物，方便下载
       - name: 上传 APK 产物
         uses: actions/upload-artifact@v4
         with:
